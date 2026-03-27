@@ -1,50 +1,53 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 0.0.0 -> 1.0.0
+- Modified principles:
+  - [PRINCIPLE_1_NAME] -> Single Responsibility (SRP)
+  - [PRINCIPLE_2_NAME] -> Open/Closed (OCP)
+  - [PRINCIPLE_3_NAME] -> Liskov Substitution & Interface Segregation (LSP & ISP)
+  - [PRINCIPLE_4_NAME] -> Dependency Inversion (DIP)
+  - [PRINCIPLE_5_NAME] -> Clean Code & No Automated Tests
+- Added sections: Core Principles, Code Organization & Structure, Development Workflow
+- Removed sections: N/A (Replaced placeholders)
+- Templates requiring updates:
+  - ⚠ pending: .specify/templates/plan-template.md (Remove test implementation planning)
+  - ⚠ pending: .specify/templates/spec-template.md (Remove test scenario requirements)
+  - ⚠ pending: .specify/templates/tasks-template.md (Remove testing phase tasks)
+- Follow-up TODOs: Update template files to strictly forbid automated test generation.
+-->
+
+# MBLabs Todo Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Single Responsibility (SRP)
+Each class, module, or function MUST have one, and only one, reason to change. Keeps code focused, maintainable, and prevents bloated components that are hard to understand.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Open/Closed (OCP)
+Software entities MUST be open for extension but closed for modification. Use interfaces, abstract classes, or composition to add new behavior without altering existing, working code.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Liskov Substitution & Interface Segregation (LSP & ISP)
+Derived classes MUST be perfectly substitutable for their base classes without altering the correctness of the program. Additionally, interfaces MUST be small and specific to client needs, avoiding large "fat" interfaces that force clients to implement unused methods.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Dependency Inversion (DIP)
+High-level modules MUST NOT depend on low-level modules; both MUST depend on abstractions. Abstractions MUST NOT depend on details; details MUST depend on abstractions. This decoupling is essential for a clean architecture.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Clean Code & No Automated Tests
+Code MUST be self-documenting with highly descriptive names, small focused functions, and clear formatting. **Automated tests are STRICTLY PROHIBITED.** The project relies entirely on robust typing, clear variable naming, manual QA, and maximally simple, readable code logic to ensure correctness.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Code Organization & Structure
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+Code organization MUST strictly follow Clean Code principles. Directory structures should reflect the business domain, not framework technicalities. Magic strings and numbers MUST be extracted to constants. Deeply nested conditionals MUST be refactored into guard clauses or early returns.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+1. Write code conforming strictly to SOLID and Clean Code principles.
+2. Self-verify the structural integrity of the logic by reading it (since automated test suites are forbidden).
+3. Ensure no test files (*.test.ts, *.spec.js, etc.) are included in the repository or PR.
+4. Submit PR. Reviewers MUST validate descriptive naming, function sizes, SOLID adherence, and the complete absence of test code.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This Constitution supersedes all other engineering practices and guidelines in this project. All code reviews MUST formally verify compliance with these rules. Any changes to these core principles or the inclusion of testing paradigms require a formal amendment to this document, approved by the team.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-03-27 | **Last Amended**: 2026-03-27
